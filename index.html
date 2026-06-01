@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل HTML & CSS المتقدم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="فتح القائمة">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Overlay -->
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-book-open"></i> دليل HTML & CSS</h2>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث في الدليل..." onkeyup="searchContent()">
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#html" class="active"><i class="fab fa-html5"></i> HTML</a></li>
+            <li><a href="#tags"><i class="fas fa-tags"></i> الوسوم الأساسية</a></li>
+            <li><a href="#semantic"><i class="fas fa-layer-group"></i> HTML الدلالي</a></li>
+            <li><a href="#forms"><i class="fas fa-edit"></i> النماذج والمدخلات</a></li>
+            <li><a href="#class"><i class="fas fa-object-group"></i> Class & ID</a></li>
+            <li><a href="#css"><i class="fab fa-css3-alt"></i> أساسيات CSS</a></li>
+            <li><a href="#box-model"><i class="fas fa-cube"></i> Box Model</a></li>
+            <li><a href="#flex"><i class="fas fa-arrows-alt-h"></i> Flexbox</a></li>
+            <li><a href="#grid"><i class="fas fa-th"></i> Grid Layout</a></li>
+            <li><a href="#responsive"><i class="fas fa-mobile-alt"></i> Responsive Design</a></li>
+            <li><a href="#animations"><i class="fas fa-magic"></i> التأثيرات والحركات</a></li>
+            <li><a href="#js"><i class="fab fa-js"></i> JavaScript أساسي</a></li>
+            <li><a href="#seo"><i class="fas fa-search"></i> SEO أفضل الممارسات</a></li>
+            <li><a href="#tools"><i class="fas fa-tools"></i> أدوات مفيدة</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content" id="mainContent">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="breadcrumb">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+                <i class="fas fa-chevron-left" style="font-size: 0.7rem;"></i>
+                <span>دليل HTML & CSS</span>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header animate-in">
+            <h1>🚀 دليل تعلم HTML و CSS المتقدم</h1>
+            <p>مرجع شامل ومتكامل للمفاهيم الأساسية والمتقدمة التي تحتاجها لبناء مواقع ويب احترافية ومتجاوبة.</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card animate-in">
+                <div class="stat-icon blue"><i class="fab fa-html5"></i></div>
+                <div class="stat-info">
+                    <h3>30+</h3>
+                    <p>وسم HTML</p>
+                </div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-icon purple"><i class="fab fa-css3-alt"></i></div>
+                <div class="stat-info">
+                    <h3>50+</h3>
+                    <p>خاصية CSS</p>
+                </div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-icon green"><i class="fas fa-mobile-alt"></i></div>
+                <div class="stat-info">
+                    <h3>100%</h3>
+                    <p>متجاوب</p>
+                </div>
+            </div>
+            <div class="stat-card animate-in">
+                <div class="stat-icon orange"><i class="fas fa-bolt"></i></div>
+                <div class="stat-info">
+                    <h3>سريع</h3>
+                    <p>أداء ممتاز</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-grid">
+            <!-- HTML Section -->
+            <section id="html" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fab fa-html5"></i> ما هي HTML ؟</h2>
+                </div>
+                <p>HTML (HyperText Markup Language) هي لغة ترميز تستخدم لبناء هيكل صفحات الويب. تتكون من "وسوم" (Tags)
+                    تحدد معنى وتركيب المحتوى.</p>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>HTML ليست لغة برمجة، بل هي لغة وصفية تحدد البنية الهيكلية للصفحة.</div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">HTML</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="token-tag">&lt;html</span> <span class="token-attr">lang</span>=<<span class="token-string">"ar"</span> <span class="token-attr">dir</span>=<<span class="token-string">"rtl"</span><span class="token-tag">&gt;</span>
+<span class="token-tag">&lt;head&gt;</span>
+    <span class="token-tag">&lt;meta</span> <span class="token-attr">charset</span>=<<span class="token-string">"UTF-8"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;title&gt;</span>عنوان الصفحة<span class="token-tag">&lt;/title&gt;</span>
+<span class="token-tag">&lt;/head&gt;</span>
+<span class="token-tag">&lt;body&gt;</span>
+    <span class="token-tag">&lt;h1&gt;</span>مرحبا بالعالم<span class="token-tag">&lt;/h1&gt;</span>
+    <span class="token-tag">&lt;p&gt;</span>هذه فقرة نصية<span class="token-tag">&lt;/p&gt;</span>
+<span class="token-tag">&lt;/body&gt;</span>
+<span class="token-tag">&lt;/html&gt;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- Tags Section -->
+            <section id="tags" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags"></i> أهم الوسوم</h2>
+                </div>
+                <p>هذه الوسوم الأساسية التي يستخدمها كل مطور ويب:</p>
+
+                <div class="tag-container">
+                    <span class="tag html"><i class="fas fa-heading"></i> h1 - h6</span>
+                    <span class="tag html"><i class="fas fa-paragraph"></i> p</span>
+                    <span class="tag html"><i class="fas fa-link"></i> a</span>
+                    <span class="tag html"><i class="fas fa-image"></i> img</span>
+                    <span class="tag html"><i class="fas fa-list"></i> ul / ol</span>
+                    <span class="tag html"><i class="fas fa-table"></i> table</span>
+                    <span class="tag html"><i class="fas fa-square"></i> div</span>
+                    <span class="tag html"><i class="fas fa-i-cursor"></i> span</span>
+                    <span class="tag html"><i class="fas fa-bold"></i> strong</span>
+                    <span class="tag html"><i class="fas fa-italic"></i> em</span>
+                    <span class="tag html"><i class="fas fa-strikethrough"></i> br / hr</span>
+                    <span class="tag html"><i class="fas fa-code"></i> code</span>
+                </div>
+
+                <div class="code-block" style="margin-top: 20px;">
+                    <div class="code-header">
+                        <span class="code-lang">HTML</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">&lt;!-- الروابط والصور --&gt;</span>
+<span class="token-tag">&lt;a</span> <span class="token-attr">href</span>=<<span class="token-string">"https://example.com"</span> <span class="token-attr">target</span>=<<span class="token-string">"_blank"</span><span class="token-tag">&gt;</span>رابط خارجي<span class="token-tag">&lt;/a&gt;</span>
+<span class="token-tag">&lt;img</span> <span class="token-attr">src</span>=<<span class="token-string">"image.jpg"</span> <span class="token-attr">alt</span>=<<span class="token-string">"وصف الصورة"</span> <span class="token-attr">loading</span>=<<span class="token-string">"lazy"</span><span class="token-tag">&gt;</span>
+
+<span class="token-comment">&lt;!-- القوائم --&gt;</span>
+<span class="token-tag">&lt;ul&gt;</span>
+    <span class="token-tag">&lt;li&gt;</span>عنصر 1<span class="token-tag">&lt;/li&gt;</span>
+    <span class="token-tag">&lt;li&gt;</span>عنصر 2<span class="token-tag">&lt;/li&gt;</span>
+<span class="token-tag">&lt;/ul&gt;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- Semantic HTML -->
+            <section id="semantic" class="animate-in full-width">
+                <div class="section-header">
+                    <h2><i class="fas fa-layer-group"></i> HTML الدلالي (Semantic)</h2>
+                </div>
+                <p>استخدام الوسوم الدلالية يحسن SEO وإمكانية الوصول (Accessibility) وفهم محتوى الصفحة.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الوسم</th>
+                                <th>الاستخدام</th>
+                                <th>البديل القديم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline-code">&lt;header&gt;</code></td>
+                                <td>رأس الصفحة أو القسم</td>
+                                <td><code class="inline-code">&lt;div class="header"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;nav&gt;</code></td>
+                                <td>قائمة التنقل</td>
+                                <td><code class="inline-code">&lt;div class="nav"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;main&gt;</code></td>
+                                <td>المحتوى الرئيسي</td>
+                                <td><code class="inline-code">&lt;div class="main"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;article&gt;</code></td>
+                                <td>مقال مستقل</td>
+                                <td><code class="inline-code">&lt;div class="article"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;section&gt;</code></td>
+                                <td>قسم من الموضوع</td>
+                                <td><code class="inline-code">&lt;div class="section"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;aside&gt;</code></td>
+                                <td>محتوى جانبي</td>
+                                <td><code class="inline-code">&lt;div class="sidebar"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">&lt;footer&gt;</code></td>
+                                <td>تذييل الصفحة</td>
+                                <td><code class="inline-code">&lt;div class="footer"&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Forms -->
+            <section id="forms" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-edit"></i> النماذج والمدخلات</h2>
+                </div>
+                <p>النماذج هي وسيلة التفاعل الرئيسية بين المستخدم والموقع.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">HTML</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-tag">&lt;form</span> <span class="token-attr">action</span>=<<span class="token-string">"/submit"</span> <span class="token-attr">method</span>=<<span class="token-string">"POST"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;label</span> <span class="token-attr">for</span>=<<span class="token-string">"email"</span><span class="token-tag">&gt;</span>البريد الإلكتروني:<span class="token-tag">&lt;/label&gt;</span>
+    <span class="token-tag">&lt;input</span> 
+        <span class="token-attr">type</span>=<<span class="token-string">"email"</span> 
+        <span class="token-attr">id</span>=<<span class="token-string">"email"</span> 
+        <span class="token-attr">name</span>=<<span class="token-string">"email"</span> 
+        <span class="token-attr">required</span>
+        <span class="token-attr">placeholder</span>=<<span class="token-string">"example@email.com"</span><span class="token-tag">&gt;</span>
+
+    <span class="token-tag">&lt;label</span> <span class="token-attr">for</span>=<<span class="token-string">"password"</span><span class="token-tag">&gt;</span>كلمة المرور:<span class="token-tag">&lt;/label&gt;</span>
+    <span class="token-tag">&lt;input</span> 
+        <span class="token-attr">type</span>=<<span class="token-string">"password"</span> 
+        <span class="token-attr">id</span>=<<span class="token-string">"password"</span> 
+        <span class="token-attr">name</span>=<<span class="token-string">"password"</span> 
+        <span class="token-attr">minlength</span>=<<span class="token-string">"8"</span><span class="token-tag">&gt;</span>
+
+    <span class="token-tag">&lt;button</span> <span class="token-attr">type</span>=<<span class="token-string">"submit"</span><span class="token-tag">&gt;</span>إرسال<span class="token-tag">&lt;/button&gt;</span>
+<span class="token-tag">&lt;/form&gt;</span></code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>استخدم دائماً <code class="inline-code">label</code> مرتبط بـ <code
+                            class="inline-code">input</code> عبر خاصية <code class="inline-code">for</code> لتحسين
+                        إمكانية الوصول.</div>
+                </div>
+            </section>
+
+            <!-- Class & ID -->
+            <section id="class" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-object-group"></i> Class & ID</h2>
+                </div>
+
+                <h3 style="color: var(--primary); margin: 15px 0 10px;">Class (للتكرار)</h3>
+                <p>يستخدم لتطبيق نفس التنسيق على عدة عناصر.</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">/* HTML */</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<<span class="token-string">"card featured"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<<span class="token-string">"card"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+
+<span class="token-comment">/* CSS */</span>
+<span class="token-keyword">.card</span> {
+    <span class="token-property">background</span>: <span class="token-value">white</span>;
+    <span class="token-property">padding</span>: <span class="token-value">20px</span>;
+    <span class="token-property">border-radius</span>: <span class="token-value">10px</span>;
+}
+
+<span class="token-keyword">.card.featured</span> {
+    <span class="token-property">border</span>: <span class="token-value">2px solid var(--primary)</span>;
+}</code></pre>
+                </div>
+
+                <h3 style="color: var(--primary); margin: 15px 0 10px;">ID (فريد)</h3>
+                <p>يستخدم لتمييز عنصر واحد فريد في الصفحة.</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">/* HTML */</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">id</span>=<<span class="token-string">"header"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+
+<span class="token-comment">/* CSS */</span>
+<span class="token-keyword">#header</span> {
+    <span class="token-property">background</span>: <span class="token-value">linear-gradient(90deg, #3b82f6, #8b5cf6)</span>;
+    <span class="token-property">color</span>: <span class="token-value">white</span>;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- CSS Basics -->
+            <section id="css" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fab fa-css3-alt"></i> أساسيات CSS</h2>
+                </div>
+                <p>CSS (Cascading Style Sheets) تتحكم في مظهر وتصميم عناصر HTML.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الخاصية</th>
+                                <th>الوصف</th>
+                                <th>مثال</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="inline-code">color</code></td>
+                                <td>لون النص</td>
+                                <td><code class="inline-code">red, #ff0000</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">background</code></td>
+                                <td>خلفية العنصر</td>
+                                <td><code class="inline-code">#f0f0f0, url()</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">font-size</code></td>
+                                <td>حجم الخط</td>
+                                <td><code class="inline-code">16px, 1.2rem</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">font-family</code></td>
+                                <td>نوع الخط</td>
+                                <td><code class="inline-code">Arial, sans-serif</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">text-align</code></td>
+                                <td>محاذاة النص</td>
+                                <td><code class="inline-code">center, right, left</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">display</code></td>
+                                <td>طريقة العرض</td>
+                                <td><code class="inline-code">block, inline, flex, grid</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">position</code></td>
+                                <td>نوع التموضع</td>
+                                <td><code class="inline-code">relative, absolute, fixed</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="inline-code">z-index</code></td>
+                                <td>ترتيب الطبقات</td>
+                                <td><code class="inline-code">1, 10, 999</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="code-block" style="margin-top: 15px;">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">/* أنماط الكتابة */</span>
+<span class="token-keyword">body</span> {
+    <span class="token-property">font-family</span>: <span class="token-string">'Segoe UI'</span>, <span class="token-value">Tahoma</span>, <span class="token-value">sans-serif</span>;
+    <span class="token-property">line-height</span>: <span class="token-value">1.6</span>;
+    <span class="token-property">color</span>: <span class="token-value">#333</span>;
+}
+
+<span class="token-comment">/* الروابط */</span>
+<span class="token-keyword">a</span> {
+    <span class="token-property">color</span>: <span class="token-value">var(--primary)</span>;
+    <span class="token-property">text-decoration</span>: <span class="token-value">none</span>;
+    <span class="token-property">transition</span>: <span class="token-value">color 0.3s</span>;
+}
+
+<span class="token-keyword">a:hover</span> {
+    <span class="token-property">color</span>: <span class="token-value">var(--secondary)</span>;
+    <span class="token-property">text-decoration</span>: <span class="token-value">underline</span>;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Box Model -->
+            <section id="box-model" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-cube"></i> Box Model</h2>
+                </div>
+                <p>نموذج الصندوق هو أساس تخطيط CSS. كل عنصر هو صندوق يتكون من: المحتوى، الحشوة، الإطار، والهامش.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-keyword">.box</span> {
+    <span class="token-comment">/* المحتوى */</span>
+    <span class="token-property">width</span>: <span class="token-value">300px</span>;
+    <span class="token-property">height</span>: <span class="token-value">200px</span>;
+    
+    <span class="token-comment">/* الحشوة (داخلي) */</span>
+    <span class="token-property">padding</span>: <span class="token-value">20px</span>;              <span class="token-comment">/* كل الجهات */</span>
+    <span class="token-property">padding-top</span>: <span class="token-value">10px</span>;        <span class="token-comment">/* جهة محددة */</span>
+    
+    <span class="token-comment">/* الإطار */</span>
+    <span class="token-property">border</span>: <span class="token-value">2px solid #3b82f6</span>;
+    <span class="token-property">border-radius</span>: <span class="token-value">10px</span>;
+    
+    <span class="token-comment">/* الهامش (خارجي) */</span>
+    <span class="token-property">margin</span>: <span class="token-value">15px auto</span>;        <span class="token-comment">/* توسيط أفقي */</span>
+    
+    <span class="token-comment">/* box-sizing مهم جداً */</span>
+    <span class="token-property">box-sizing</span>: <span class="token-value">border-box</span>;  <span class="token-comment">/* العرض يشمل padding و border */</span>
+}</code></pre>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>استخدم دائماً <code class="inline-code">box-sizing: border-box</code> لكل العناصر لتجنب مشاكل
+                        حساب الأبعاد.</div>
+                </div>
+            </section>
+
+            <!-- Flexbox -->
+            <section id="flex" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-arrows-alt-h"></i> Flexbox</h2>
+                </div>
+                <p>نظام تخطيط مرن لترتيب العناصر في اتجاه واحد (أفقي أو عمودي).</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-keyword">.container</span> {
+    <span class="token-property">display</span>: <span class="token-value">flex</span>;
+    
+    <span class="token-comment">/* اتجاه العناصر */</span>
+    <span class="token-property">flex-direction</span>: <span class="token-value">row</span>;           <span class="token-comment">/* row, row-reverse, column, column-reverse */</span>
+    
+    <span class="token-comment">/* المحاذاة الأفقية */</span>
+    <span class="token-property">justify-content</span>: <span class="token-value">center</span>;      <span class="token-comment">/* flex-start, center, space-between, space-around */</span>
+    
+    <span class="token-comment">/* المحاذاة العمودية */</span>
+    <span class="token-property">align-items</span>: <span class="token-value">center</span>;          <span class="token-comment">/* stretch, flex-start, center, flex-end */</span>
+    
+    <span class="token-comment">/* المسافة بين العناصر */</span>
+    <span class="token-property">gap</span>: <span class="token-value">20px</span>;
+    
+    <span class="token-comment">/* الالتفاف */</span>
+    <span class="token-property">flex-wrap</span>: <span class="token-value">wrap</span>;
+}
+
+<span class="token-keyword">.item</span> {
+    <span class="token-property">flex</span>: <span class="token-value">1</span>;                    <span class="token-comment">/* يملأ المساحة المتاحة */</span>
+    <span class="token-property">flex-grow</span>: <span class="token-value">1</span>;              <span class="token-comment">/* نمو العنصر */</span>
+    <span class="token-property">flex-shrink</span>: <span class="token-value">0</span>;            <span class="token-comment">/* عدم الانكماش */</span>
+    <span class="token-property">flex-basis</span>: <span class="token-value">200px</span>;          <span class="token-comment">/* الحجم الأساسي */</span>
+}</code></pre>
+                </div>
+
+                <div class="demo-box">
+                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <div
+                            style="background: var(--primary); color: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 100px;">
+                            عنصر 1</div>
+                        <div
+                            style="background: var(--secondary); color: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 100px;">
+                            عنصر 2</div>
+                        <div
+                            style="background: var(--success); color: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 100px;">
+                            عنصر 3</div>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">مثال حي: Flexbox مع <code
+                            class="inline-code">justify-content: center</code> و <code
+                            class="inline-code">gap: 10px</code></p>
+                </div>
+            </section>
+
+            <!-- Grid -->
+            <section id="grid" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-th"></i> Grid Layout</h2>
+                </div>
+                <p>نظام تخطيط ثنائي الأبعاد لإنشاء تصاميم معقدة بسهولة.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-keyword">.grid-container</span> {
+    <span class="token-property">display</span>: <span class="token-value">grid</span>;
+    
+    <span class="token-comment">/* الأعمدة */</span>
+    <span class="token-property">grid-template-columns</span>: <span class="token-value">repeat(3, 1fr)</span>;  <span class="token-comment">/* 3 أعمدة متساوية */</span>
+    <span class="token-property">grid-template-columns</span>: <span class="token-value">1fr 2fr 1fr</span>;       <span class="token-comment">/* أعمدة مختلفة */</span>
+    
+    <span class="token-comment">/* الصفوف */</span>
+    <span class="token-property">grid-template-rows</span>: <span class="token-value">auto 200px</span>;
+    
+    <span class="token-comment">/* المسافات */</span>
+    <span class="token-property">gap</span>: <span class="token-value">20px</span>;
+    <span class="token-property">row-gap</span>: <span class="token-value">15px</span>;
+    <span class="token-property">column-gap</span>: <span class="token-value">25px</span>;
+    
+    <span class="token-comment">/* المناطق */</span>
+    <span class="token-property">grid-template-areas</span>: 
+        <span class="token-string">"header header header"</span>
+        <span class="token-string">"sidebar content content"</span>
+        <span class="token-string">"footer footer footer"</span>;
+}
+
+<span class="token-keyword">.item</span> {
+    <span class="token-property">grid-column</span>: <span class="token-value">span 2</span>;        <span class="token-comment">/* يمتد على عمودين */</span>
+    <span class="token-property">grid-row</span>: <span class="token-value">1 / 3</span>;         <span class="token-comment">/* من صف 1 إلى 3 */</span>
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Responsive -->
+            <section id="responsive" class="animate-in full-width">
+                <div class="section-header">
+                    <h2><i class="fas fa-mobile-alt"></i> Responsive Design</h2>
+                </div>
+                <p>تصميم يتكيف مع جميع أحجام الشاشات (موبايل، تابلت، ديسكتوب).</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">/* Mobile First - البداية من الموبايل */</span>
+<span class="token-keyword">.container</span> {
+    <span class="token-property">display</span>: <span class="token-value">grid</span>;
+    <span class="token-property">grid-template-columns</span>: <span class="token-value">1fr</span>;  <span class="token-comment">/* عمود واحد للموبايل */</span>
+    <span class="token-property">gap</span>: <span class="token-value">15px</span>;
+    <span class="token-property">padding</span>: <span class="token-value">15px</span>;
+}
+
+<span class="token-comment">/* Tablet - 768px فما فوق */</span>
+<span class="token-keyword">@media</span> (<span class="token-property">min-width</span>: <span class="token-value">768px</span>) {
+    <span class="token-keyword">.container</span> {
+        <span class="token-property">grid-template-columns</span>: <span class="token-value">repeat(2, 1fr)</span>;  <span class="token-comment">/* عمودان للتابلت */</span>
+        <span class="token-property">padding</span>: <span class="token-value">25px</span>;
+    }
+}
+
+<span class="token-comment">/* Desktop - 1024px فما فوق */</span>
+<span class="token-keyword">@media</span> (<span class="token-property">min-width</span>: <span class="token-value">1024px</span>) {
+    <span class="token-keyword">.container</span> {
+        <span class="token-property">grid-template-columns</span>: <span class="token-value">repeat(3, 1fr)</span>;  <span class="token-comment">/* 3 أعمدة للديسكتوب */</span>
+        <span class="token-property">max-width</span>: <span class="token-value">1200px</span>;
+        <span class="token-property">margin</span>: <span class="token-value">0 auto</span>;
+    }
+}
+
+<span class="token-comment">/* Large Screens - 1440px فما فوق */</span>
+<span class="token-keyword">@media</span> (<span class="token-property">min-width</span>: <span class="token-value">1440px</span>) {
+    <span class="token-keyword">.container</span> {
+        <span class="token-property">grid-template-columns</span>: <span class="token-value">repeat(4, 1fr)</span>;
+    }
+}</code></pre>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>استخدم <code class="inline-code">min-width</code> (Mobile First) بدلاً من <code
+                            class="inline-code">max-width</code> لأنه أسهل في الصيانة والتطوير.</div>
+                </div>
+            </section>
+
+            <!-- Animations -->
+            <section id="animations" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-magic"></i> التأثيرات والحركات</h2>
+                </div>
+                <p>CSS تقدم إمكانيات قوية لإضافة حركات وتأثيرات بدون JavaScript.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">/* Transition - انتقال سلس */</span>
+<span class="token-keyword">.button</span> {
+    <span class="token-property">background</span>: <span class="token-value">#3b82f6</span>;
+    <span class="token-property">transition</span>: <span class="token-value">all 0.3s ease</span>;
+}
+
+<span class="token-keyword">.button:hover</span> {
+    <span class="token-property">background</span>: <span class="token-value">#2563eb</span>;
+    <span class="token-property">transform</span>: <span class="token-value">translateY(-2px)</span>;
+    <span class="token-property">box-shadow</span>: <span class="token-value">0 5px 15px rgba(0,0,0,0.2)</span>;
+}
+
+<span class="token-comment">/* Animation - حركة معقدة */</span>
+<span class="token-keyword">@keyframes</span> <span class="token-value">slideIn</span> {
+    <span class="token-keyword">from</span> {
+        <span class="token-property">opacity</span>: <span class="token-value">0</span>;
+        <span class="token-property">transform</span>: <span class="token-value">translateX(-50px)</span>;
+    }
+    <span class="token-keyword">to</span> {
+        <span class="token-property">opacity</span>: <span class="token-value">1</span>;
+        <span class="token-property">transform</span>: <span class="token-value">translateX(0)</span>;
+    }
+}
+
+<span class="token-keyword">.element</span> {
+    <span class="token-property">animation</span>: <span class="token-value">slideIn 0.6s ease forwards</span>;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- JavaScript -->
+            <section id="js" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fab fa-js"></i> JavaScript أساسي</h2>
+                </div>
+                <p>JavaScript تضيف التفاعل والحركة لصفحات الويب.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                    <pre><code><span class="token-comment">// اختيار العناصر</span>
+<span class="token-keyword">const</span> button = <span class="token-value">document</span>.<<span class="token-value">querySelector</span>(<<span class="token-string">'.btn'</span>);
+<span class="token-keyword">const</span> items = <span class="token-value">document</span>.<<span class="token-value">querySelectorAll</span>(<<span class="token-string">'.item'</span>);
+
+<span class="token-comment">// إضافة حدث النقر</span>
+button.<span class="token-value">addEventListener</span>(<<span class="token-string">'click'</span>, () => {
+    <span class="token-value">console</span>.<<span class="token-value">log</span>(<<span class="token-string">'تم النقر!'</span>);
+    
+    <span class="token-comment">// تغيير كلاس</span>
+    button.<span class="token-value">classList</span>.<<span class="token-value">toggle</span>(<<span class="token-string">'active'</span>);
+    
+    <span class="token-comment">// تغيير محتوى</span>
+    <span class="token-value">document</span>.<<span class="token-value">getElementById</span>(<<span class="token-string">'result'</span>).<<span class="token-value">textContent</span> = <span class="token-string">'تم التحديث!'</span>;
+});
+
+<span class="token-comment">// Local Storage - حفظ البيانات</span>
+<span class="token-value">localStorage</span>.<<span class="token-value">setItem</span>(<<span class="token-string">'theme'</span>, <span class="token-string">'dark'</span>);
+<span class="token-keyword">const</span> theme = <span class="token-value">localStorage</span>.<<span class="token-value">getItem</span>(<<span class="token-string">'theme'</span>);</code></pre>
+                </div>
+            </section>
+
+            <!-- SEO -->
+            <section id="seo" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-search"></i> SEO أفضل الممارسات</h2>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>SEO تقني</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>إمكانية الوصول</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>أداء الصفحة</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box" style="margin-top: 20px;">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>نصائح SEO:</strong><br>
+                        • استخدم <code class="inline-code">&lt;h1&gt;</code> مرة واحدة فقط في الصفحة<br>
+                        • أضف <code class="inline-code">alt</code> لجميع الصور<br>
+                        • استخدم URLs وصفية وقصيرة<br>
+                        • فعّل الضغط Gzip على الخادم<br>
+                        • استخدم Lazy Loading للصور
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools -->
+            <section id="tools" class="animate-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-tools"></i> أدوات مفيدة</h2>
+                </div>
+
+                <div class="tag-container">
+                    <span class="tag"><i class="fas fa-code"></i> VS Code</span>
+                    <span class="tag"><i class="fab fa-chrome"></i> DevTools</span>
+                    <span class="tag"><i class="fas fa-palette"></i> Figma</span>
+                    <span class="tag"><i class="fas fa-cube"></i> CodePen</span>
+                    <span class="tag"><i class="fas fa-check"></i> W3C Validator</span>
+                    <span class="tag"><i class="fas fa-tachometer-alt"></i> Lighthouse</span>
+                    <span class="tag"><i class="fas fa-font"></i> Google Fonts</span>
+                    <span class="tag"><i class="fas fa-icons"></i> Font Awesome</span>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>استمر في التعلم! تابع MDN Web Docs وfreeCodeCamp للمزيد من المصادر التعليمية المجانية.</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>تم تطوير هذا الدليل (Coder Ziyad ) | 2026</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">HTML5 & CSS3 Reference Guide</p>
+        </footer>
+    </main>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="control.js"></script>
+</body>
+
+</html>
